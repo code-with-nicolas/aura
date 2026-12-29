@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aura wireless headphones</title>
+    <meta name="description" content="Look around the Aura wireless headphones in 3D and try them in four colours." />
+    <meta name="theme-color" content="#a9b8e8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 19a9 9 0 0 1 18 0' fill='none' stroke='%234058d6' stroke-width='3'/%3E%3Crect x='4' y='17' width='7' height='11' rx='3.5' fill='%234058d6'/%3E%3Crect x='21' y='17' width='7' height='11' rx='3.5' fill='%234058d6'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="room" role="img" aria-label="Aura headphones in Cobalt, hanging in window light"></canvas>
+    <div class="labels" aria-hidden="true">
+      <span data-part="cushion">Cushion</span>
+      <span data-part="driver">Driver</span>
+      <span data-part="shell">Shell and microphones</span>
+    </div>
+
+    <header id="top">
+      <a class="logo" href="#top">Aura</a>
+      <nav aria-label="Sections">
+        <a href="#sound">Sound</a>
+        <a href="#comfort">Comfort</a>
+        <a href="#battery">Battery</a>
+        <a href="#colour">Colour</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="stage">
+          <h1>Stay for <br />side B</h1>
+          <div class="try">
+            <p>Aura wireless headphones, for people who play the whole album.</p>
+            <fieldset class="dots" data-picker="hero"><legend class="sr">Headphone colour</legend></fieldset>
+            <button class="motion" type="button">Turn motion off</button>
+          </div>
+          <p class="no3d" hidden>The 3D model can’t run in this browser. Turn on hardware acceleration, then reload the page.</p>
+        </div>
+      </section>
+
+      <section id="sound">
+        <div class="stage">
+          <div class="copy">
+            <h2>Less bus, more bass</h2>
+            <p>Microphones on each cup pick up engine hum and chatter. The driver plays the opposite wave, the two cancel out, and you get the record back.</p>
+            <p class="fact"><strong>Up to 35&nbsp;dB quieter</strong> <span>Sample figure</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="comfort">
+        <div class="stage">
+          <div class="copy">
+            <h2>Easy to forget you’re wearing</h2>
+            <p>Deep oval cushions sit around your ears, not on them. A padded strip under the headband spreads the weight, so no single spot has to carry it.</p>
+            <p class="fact"><strong>248&nbsp;g, cushions included</strong> <span>Sample figure</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="battery">
+        <div class="stage">
+          <h2>Still playing after dark</h2>
+          <div class="copy">
+            <p>One charge covers the walk in, the washing up and the last record of the night, with plenty left for tomorrow.</p>
+            <p class="fact"><strong>40&nbsp;hours per charge</strong> <span>Sample figure</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="colour">
+        <div class="stage">
+          <div class="copy">
+            <h2>Repaint the room</h2>
+            <p>Pick a colour for the headphones and the wall gets a fresh coat to go with it.</p>
+            <fieldset class="dots named" data-picker="main"><legend class="sr">Headphone colour</legend></fieldset>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="#top">Flip back to side A</a>
+      <p>Aura is a concept. Sample figures are placeholders.</p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

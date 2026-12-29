@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T12:28:41.838Z",
+  "title": "Design System: Aura",
+  "extensions": {
+    "colorMeta": {
+      "wall-periwinkle": {
+        "role": "primary",
+        "displayName": "Periwinkle Wall",
+        "canonical": "#a9b8e8",
+        "tonalRamp": [
+          "oklch(15% 0.028 271.2)",
+          "oklch(26% 0.046 271.2)",
+          "oklch(38% 0.063 271.2)",
+          "oklch(50% 0.071 271.2)",
+          "oklch(62% 0.067 271.2)",
+          "oklch(74% 0.049 271.2)",
+          "oklch(85% 0.032 271.2)",
+          "oklch(95% 0.013 271.2)"
+        ]
+      },
+      "wall-pink": {
+        "role": "primary",
+        "displayName": "Pink Wall",
+        "canonical": "#f0b4c3",
+        "tonalRamp": [
+          "oklch(15% 0.029 2.2)",
+          "oklch(26% 0.047 2.2)",
+          "oklch(38% 0.065 2.2)",
+          "oklch(50% 0.072 2.2)",
+          "oklch(62% 0.068 2.2)",
+          "oklch(74% 0.050 2.2)",
+          "oklch(85% 0.032 2.2)",
+          "oklch(95% 0.013 2.2)"
+        ]
+      },
+      "wall-sage": {
+        "role": "primary",
+        "displayName": "Sage Wall",
+        "canonical": "#8fc2a6",
+        "tonalRamp": [
+          "oklch(15% 0.027 160.3)",
+          "oklch(26% 0.044 160.3)",
+          "oklch(38% 0.060 160.3)",
+          "oklch(50% 0.067 160.3)",
+          "oklch(62% 0.064 160.3)",
+          "oklch(74% 0.047 160.3)",
+          "oklch(85% 0.030 160.3)",
+          "oklch(95% 0.012 160.3)"
+        ]
+      },
+      "wall-lilac": {
+        "role": "primary",
+        "displayName": "Lilac Wall",
+        "canonical": "#cdb8ea",
+        "tonalRamp": [
+          "oklch(15% 0.029 304.0)",
+          "oklch(26% 0.047 304.0)",
+          "oklch(38% 0.065 304.0)",
+          "oklch(50% 0.073 304.0)",
+          "oklch(62% 0.069 304.0)",
+          "oklch(74% 0.051 304.0)",
+          "oklch(85% 0.033 304.0)",
+          "oklch(95% 0.013 304.0)"
+        ]
+      },
+      "shell-cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#3049d8",
+        "tonalRamp": [
+          "oklch(15% 0.087 268.6)",
+          "oklch(26% 0.142 268.6)",
+          "oklch(38% 0.197 268.6)",
+          "oklch(50% 0.219 268.6)",
+          "oklch(62% 0.208 268.6)",
+          "oklch(74% 0.153 268.6)",
+          "oklch(85% 0.098 268.6)",
+          "oklch(95% 0.039 268.6)"
+        ]
+      },
+      "shell-tomato": {
+        "role": "primary",
+        "displayName": "Tomato",
+        "canonical": "#d93a22",
+        "tonalRamp": [
+          "oklch(15% 0.080 31.6)",
+          "oklch(26% 0.130 31.6)",
+          "oklch(38% 0.179 31.6)",
+          "oklch(50% 0.199 31.6)",
+          "oklch(62% 0.189 31.6)",
+          "oklch(74% 0.140 31.6)",
+          "oklch(85% 0.090 31.6)",
+          "oklch(95% 0.036 31.6)"
+        ]
+      },
+      "shell-chalk": {
+        "role": "primary",
+        "displayName": "Chalk",
+        "canonical": "#d2d9ec",
+        "tonalRamp": [
+          "oklch(15% 0.011 269.6)",
+          "oklch(26% 0.018 269.6)",
+          "oklch(38% 0.024 269.6)",
+          "oklch(50% 0.027 269.6)",
+          "oklch(62% 0.026 269.6)",
+          "oklch(74% 0.019 269.6)",
+          "oklch(85% 0.012 269.6)",
+          "oklch(95% 0.005 269.6)"
+        ]
+      },
+      "shell-fern": {
+        "role": "primary",
+        "displayName": "Fern",
+        "canonical": "#1c6b4c",
+        "tonalRamp": [
+          "oklch(15% 0.036 162.5)",
+          "oklch(26% 0.059 162.5)",
+          "oklch(38% 0.082 162.5)",
+          "oklch(50% 0.091 162.5)",
+          "oklch(62% 0.086 162.5)",
+          "oklch(74% 0.064 162.5)",
+          "oklch(85% 0.041 162.5)",
+          "oklch(95% 0.016 162.5)"
+        ]
+      },
+      "cloth-cobalt": {
+        "role": "primary",
+        "displayName": "Cloth Cobalt",
+        "canonical": "#1d2660",
+        "tonalRamp": [
+          "oklch(15% 0.041 272.0)",
+          "oklch(26% 0.067 272.0)",
+          "oklch(38% 0.093 272.0)",
+          "oklch(50% 0.103 272.0)",
+          "oklch(62% 0.098 272.0)",
+          "oklch(74% 0.072 272.0)",
+          "oklch(85% 0.046 272.0)",
+          "oklch(95% 0.019 272.0)"
+        ]
+      },
+      "cloth-tomato": {
+        "role": "primary",
+        "displayName": "Cloth Tomato",
+        "canonical": "#6b1a1c",
+        "tonalRamp": [
+          "oklch(15% 0.046 23.9)",
+          "oklch(26% 0.074 23.9)",
+          "oklch(38% 0.103 23.9)",
+          "oklch(50% 0.114 23.9)",
+          "oklch(62% 0.108 23.9)",
+          "oklch(74% 0.080 23.9)",
+          "oklch(85% 0.051 23.9)",
+          "oklch(95% 0.021 23.9)"
+        ]
+      },
+      "cloth-chalk": {
+        "role": "primary",
+        "displayName": "Cloth Chalk",
+        "canonical": "#8a93b2",
+        "tonalRamp": [
+          "oklch(15% 0.019 272.4)",
+          "oklch(26% 0.031 272.4)",
+          "oklch(38% 0.042 272.4)",
+          "oklch(50% 0.047 272.4)",
+          "oklch(62% 0.045 272.4)",
+          "oklch(74% 0.033 272.4)",
+          "oklch(85% 0.021 272.4)",
+          "oklch(95% 0.008 272.4)"
+        ]
+      },
+      "cloth-fern": {
+        "role": "primary",
+        "displayName": "Cloth Fern",
+        "canonical": "#123b2f",
+        "tonalRamp": [
+          "oklch(15% 0.020 170.6)",
+          "oklch(26% 0.033 170.6)",
+          "oklch(38% 0.046 170.6)",
+          "oklch(50% 0.051 170.6)",
+          "oklch(62% 0.048 170.6)",
+          "oklch(74% 0.035 170.6)",
+          "oklch(85% 0.023 170.6)",
+          "oklch(95% 0.009 170.6)"
+        ]
+      },
+      "window-butter": {
+        "role": "secondary",
+        "displayName": "Window Butter",
+        "canonical": "#fff0b8",
+        "tonalRamp": [
+          "oklch(15% 0.029 94.9)",
+          "oklch(26% 0.048 94.9)",
+          "oklch(38% 0.066 94.9)",
+          "oklch(50% 0.073 94.9)",
+          "oklch(62% 0.070 94.9)",
+          "oklch(74% 0.051 94.9)",
+          "oklch(85% 0.033 94.9)",
+          "oklch(95% 0.013 94.9)"
+        ]
+      },
+      "ink-indigo": {
+        "role": "neutral",
+        "displayName": "Indigo Ink",
+        "canonical": "#1b2145",
+        "tonalRamp": [
+          "oklch(15% 0.027 273.8)",
+          "oklch(26% 0.044 273.8)",
+          "oklch(38% 0.061 273.8)",
+          "oklch(50% 0.067 273.8)",
+          "oklch(62% 0.064 273.8)",
+          "oklch(74% 0.047 273.8)",
+          "oklch(85% 0.030 273.8)",
+          "oklch(95% 0.012 273.8)"
+        ]
+      },
+      "moonlit-blue": {
+        "role": "neutral",
+        "displayName": "Moonlit Blue",
+        "canonical": "#3c4c9c",
+        "tonalRamp": [
+          "oklch(15% 0.052 271.6)",
+          "oklch(26% 0.085 271.6)",
+          "oklch(38% 0.118 271.6)",
+          "oklch(50% 0.131 271.6)",
+          "oklch(62% 0.124 271.6)",
+          "oklch(74% 0.092 271.6)",
+          "oklch(85% 0.059 271.6)",
+          "oklch(95% 0.024 271.6)"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "#f3f4fb",
+        "tonalRamp": [
+          "oklch(15% 0.004 279.7)",
+          "oklch(26% 0.006 279.7)",
+          "oklch(38% 0.008 279.7)",
+          "oklch(50% 0.009 279.7)",
+          "oklch(62% 0.009 279.7)",
+          "oklch(74% 0.007 279.7)",
+          "oklch(85% 0.004 279.7)",
+          "oklch(95% 0.002 279.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "logo": {
+        "displayName": "Logo",
+        "purpose": "The word Aura in the header."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The figure in a feature fact."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and supporting lines."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Part labels on the model."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dot-focus-ring",
+        "value": "0 0 0 3px var(--wall), 0 0 0 11px var(--ink)",
+        "purpose": "Keyboard focus on a paint dot. A ring, with no blur or offset."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dot-grow",
+        "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Paint dot hover, scale 1.08."
+      },
+      {
+        "name": "ink-change",
+        "value": "0.5s ease",
+        "purpose": "Text colour changing between day and night."
+      },
+      {
+        "name": "repaint",
+        "value": "1.1s, 1 - (1 - t)^2",
+        "purpose": "Five roller strokes across the wall when a colour is picked."
+      },
+      {
+        "name": "motion-preference",
+        "value": "prefers-reduced-motion, overridden by localStorage 'aura-motion' (on | off)",
+        "purpose": "Motion follows the system until the visitor uses the button. The html.calm class marks motion off."
+      },
+      {
+        "name": "software-frame-cap",
+        "value": "48ms minimum between frames, about 20 per second",
+        "purpose": "Machines without a graphics card. Moving picture at 0.6 resolution, still picture at 1.5."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tall",
+        "value": "(max-aspect-ratio: 17/20)"
+      },
+      {
+        "name": "small-landscape",
+        "value": "(max-height: 480px) and (min-aspect-ratio: 17/20), (max-width: 1000px) and (min-aspect-ratio: 17/20)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Paint Dots",
+      "kind": "input",
+      "refersTo": "paint-dot",
+      "description": "Hero colour picker. Repaints the headphones and the room.",
+      "html": "<fieldset class=\"ds-dots\" aria-label=\"Headphone colour\"><label style=\"--dot:#3049d8\"><input type=\"radio\" name=\"ds-dots\" checked aria-label=\"Cobalt\"><i></i></label><label style=\"--dot:#d93a22\"><input type=\"radio\" name=\"ds-dots\" aria-label=\"Tomato\"><i></i></label><label style=\"--dot:#d2d9ec\"><input type=\"radio\" name=\"ds-dots\" aria-label=\"Chalk\"><i></i></label><label style=\"--dot:#1c6b4c\"><input type=\"radio\" name=\"ds-dots\" aria-label=\"Fern\"><i></i></label></fieldset>",
+      "css": ".ds-dots { border: 0; margin: 0; padding: 12px; display: flex; gap: 8px; background: var(--wall, #a9b8e8); color: var(--ink, #1b2145); font-family: 'Familjen Grotesk Variable', sans-serif; } .ds-dots label { position: relative; display: grid; justify-items: center; gap: 8px; padding: 6px; cursor: pointer; } .ds-dots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-dots i { width: 48px; height: 48px; border-radius: 50%; background: var(--dot); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-dots label:hover i { transform: scale(1.08); } .ds-dots input:checked + i { outline: 4px solid var(--ink, #1b2145); outline-offset: 3px; } .ds-dots input:focus-visible + i { box-shadow: 0 0 0 3px var(--wall, #a9b8e8), 0 0 0 11px var(--ink, #1b2145); } .ds-dots b { font-weight: 500; font-size: 1.0625rem; } .ds-dots input:checked ~ b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } @media (prefers-reduced-motion: reduce) { .ds-dots i { transition: none; } }"
+    },
+    {
+      "name": "Named Paint Dots",
+      "kind": "input",
+      "refersTo": "paint-dot-named",
+      "description": "Larger picker in the colour section, with each name shown.",
+      "html": "<fieldset class=\"ds-dots-named\" aria-label=\"Headphone colour\"><label style=\"--dot:#3049d8\"><input type=\"radio\" name=\"ds-dots-named\" checked><i></i><b>Cobalt</b></label><label style=\"--dot:#d93a22\"><input type=\"radio\" name=\"ds-dots-named\"><i></i><b>Tomato</b></label><label style=\"--dot:#d2d9ec\"><input type=\"radio\" name=\"ds-dots-named\"><i></i><b>Chalk</b></label><label style=\"--dot:#1c6b4c\"><input type=\"radio\" name=\"ds-dots-named\"><i></i><b>Fern</b></label></fieldset>",
+      "css": ".ds-dots-named { border: 0; margin: 0; padding: 12px; display: flex; gap: 20px; background: var(--wall, #a9b8e8); color: var(--ink, #1b2145); font-family: 'Familjen Grotesk Variable', sans-serif; } .ds-dots-named label { position: relative; display: grid; justify-items: center; gap: 8px; padding: 6px; cursor: pointer; } .ds-dots-named input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-dots-named i { width: clamp(56px, 5.4vw, 76px); height: clamp(56px, 5.4vw, 76px); border-radius: 50%; background: var(--dot); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-dots-named label:hover i { transform: scale(1.08); } .ds-dots-named input:checked + i { outline: 4px solid var(--ink, #1b2145); outline-offset: 3px; } .ds-dots-named input:focus-visible + i { box-shadow: 0 0 0 3px var(--wall, #a9b8e8), 0 0 0 11px var(--ink, #1b2145); } .ds-dots-named b { font-weight: 500; font-size: 1.0625rem; } .ds-dots-named input:checked ~ b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } @media (prefers-reduced-motion: reduce) { .ds-dots-named i { transition: none; } }"
+    },
+    {
+      "name": "Motion Button",
+      "kind": "button",
+      "refersTo": "motion-button",
+      "description": "Overrides the system motion setting. The words state what pressing it does.",
+      "html": "<button class=\"ds-motion\" type=\"button\">Turn motion off</button>",
+      "css": ".ds-motion { font-family: 'Familjen Grotesk Variable', sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.35; color: var(--ink, #1b2145); background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline 2px; text-underline-offset: 0.25em; } .ds-motion:hover { text-decoration-thickness: 3px; } .ds-motion:focus-visible { outline: 3px solid var(--ink, #1b2145); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Plain text links on the wall, underlined on hover.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a href=\"#sound\">Sound</a><a href=\"#comfort\">Comfort</a><a href=\"#battery\">Battery</a><a href=\"#colour\">Colour</a></nav>",
+      "css": ".ds-nav { display: flex; gap: clamp(12px, 2.5vw, 36px); padding: 0 12px; background: var(--wall, #a9b8e8); font-family: 'Familjen Grotesk Variable', sans-serif; font-weight: 500; } .ds-nav a { padding: 12px 0; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); color: var(--ink, #1b2145); text-decoration: none; text-underline-offset: 0.25em; } .ds-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #1b2145); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Feature Fact",
+      "kind": "custom",
+      "description": "A figure with its sample note directly beneath.",
+      "html": "<p class=\"ds-fact\"><strong>40&nbsp;hours per charge</strong> <span>Sample figure</span></p>",
+      "css": ".ds-fact { margin: 0; padding: 12px; background: var(--wall, #a9b8e8); color: var(--ink, #1b2145); font-family: 'Familjen Grotesk Variable', sans-serif; font-weight: 500; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.5; } .ds-fact strong { display: block; font-weight: 600; font-size: 1.35em; line-height: 1.25; }"
+    },
+    {
+      "name": "Part Label",
+      "kind": "custom",
+      "refersTo": "part-label",
+      "description": "Names a part of the open ear cup, with a line up to it.",
+      "html": "<span class=\"ds-part\">Driver</span>",
+      "css": ".ds-part { display: block; width: 6.5rem; font-family: 'Familjen Grotesk Variable', sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.2; color: var(--ink, #1b2145); } .ds-part::before { content: ''; display: block; width: 2px; height: 28px; margin-bottom: 6px; background: currentColor; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Wall",
+    "overview": "The page is one painted wall in one room, and scrolling is the afternoon passing. A pair of headphones hangs from a cord in a patch of window light. The patch moves as you scroll, the room goes dark for one section, and choosing a colour repaints the wall. The world refuses the black studio void with a glowing product.\n\nEverything flat is paint: solid wall, solid light, solid shadow. Everything round and shaded is the product. That contrast makes the headphones the only object in the room, so type sits straight on the wall with no panels around it.\n\nMotion shows the room or the product. It follows the visitor's system setting until they use the motion button, and the still version is a complete page.",
+    "keyCharacteristics": [
+      "One full-screen painted wall behind the whole page.",
+      "Hard-edged, four-pane window light with a shadow cast by the real model.",
+      "One typeface, large and tight, in indigo ink.",
+      "Round paint dots as the main control.",
+      "Four colourways, each pairing a shell, a cloth and a wall.",
+      "One night section, where wall and text swap to dark and light."
+    ],
+    "rules": [
+      {
+        "name": "The Whole Coat Rule",
+        "body": "A colourway changes shell, cloth, wall and browser theme colour together. A new colourway needs a shell, a cloth and a wall.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Variables Rule",
+        "body": "Interface colour comes from `--wall` and `--ink`. Night swaps those two values, and components carry no night styles of their own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Height Counts Rule",
+        "body": "Headings are limited by window height as well as width, so text and headphones share one screen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Shadow Rule",
+        "body": "Shadows on the wall are cast by the model or its cord in the 3D scene. Interface elements cast none.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set text straight on the wall in `--ink`, and use `--wall` for any gap or patch behind it.",
+      "Do give every new colourway a shell, a cloth and a wall, and check ink text on both the wall and Window Butter (#fff0b8).",
+      "Do show selection with a 4px ink ring as well as colour, and name the colour in text or an accessible label.",
+      "Do build the motion-off state for every new movement: jump straight to the end state.",
+      "Do keep \"Sample figure\" next to every feature figure until a confirmed one replaces it.",
+      "Do place the headphones with a wide pose and a tall pose for each section."
+    ],
+    "donts": [
+      "Don't put the headphones in a black studio void or give them a glow. Night is indigo (#1b2145) with a moonlit window.",
+      "Don't put text in cards or panels, or add drop shadows to interface elements.",
+      "Don't soften the window light into a gradient or blur. Its edges are hard.",
+      "Don't use Window Butter (#fff0b8) as an interface colour.",
+      "Don't add a second typeface.",
+      "Don't force motion on or raise the frame cap on machines without a graphics card."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "8d9881d8bcad3cc134c95eba59035c59900027cce16ca1d08a9ef8c204f265f2"
+  }
+}

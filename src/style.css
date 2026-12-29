@@ -1,0 +1,111 @@
+@import '@fontsource-variable/familjen-grotesk';
+
+:root {
+  --wall: #a9b8e8;
+  --ink: #1b2145;
+  --pad: clamp(20px, 3.9vw, 72px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--wall); scroll-behavior: smooth; scrollbar-color: var(--ink) var(--wall); -webkit-text-size-adjust: 100%; }
+body {
+  color: var(--ink);
+  font: 500 clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem) / 1.5 'Familjen Grotesk Variable', sans-serif;
+  touch-action: pan-y pinch-zoom;
+  transition: color 0.5s;
+}
+html.night { --wall: #1b2145; --ink: #f3f4fb; }
+::selection { background: var(--ink); color: var(--wall); }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+#room { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+
+header {
+  position: absolute; inset: 0 0 auto; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: clamp(16px, 2.6vw, 40px) var(--pad);
+}
+.logo { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
+nav { display: flex; gap: clamp(12px, 2.5vw, 36px); }
+nav a { padding: 12px 0; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); text-decoration: none; }
+nav a:hover, footer a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Each stage pins for half a screen so the model can settle beside its text. */
+section { height: 150vh; height: 150svh; }
+#colour { height: 100vh; height: 100svh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--pad); }
+p { text-wrap: pretty; }
+h1, h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 0.9; text-wrap: balance; }
+h1 { font-size: min(10.3vw, 19vh); }
+h2 { font-size: min(6.6vw, 13vh, 6rem); }
+
+.hero .stage { display: flex; justify-content: space-between; align-items: flex-end; }
+.try { width: 17.5rem; text-align: right; display: grid; gap: 24px; justify-items: end; line-height: 1.35; }
+.try p { text-wrap: balance; }
+.copy { display: grid; gap: 28px; width: min(34vw, 30rem); }
+.fact strong { display: block; font-weight: 600; font-size: 1.35em; line-height: 1.25; }
+#sound .stage { display: flex; justify-content: flex-end; align-items: center; }
+#comfort .stage { display: flex; align-items: center; }
+#comfort .copy { width: min(38vw, 34rem); }
+#battery .stage { display: grid; grid-template-columns: 1fr auto; align-content: end; align-items: end; gap: 32px; }
+#battery h2 { max-width: 7em; }
+#battery .copy { width: min(32vw, 25rem); gap: 20px; }
+#colour .stage { display: flex; align-items: flex-end; }
+#colour .copy { width: min(42vw, 38rem); }
+#colour .copy > p { max-width: 26rem; }
+
+.dots { border: 0; padding: 0; display: flex; gap: 8px; min-width: 0; }
+.dots label { position: relative; display: grid; justify-items: center; gap: 8px; cursor: pointer; padding: 6px; }
+.dots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dots i { width: 48px; height: 48px; border-radius: 50%; background: var(--dot); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.dots label:hover i { transform: scale(1.08); }
+.dots input:checked + i { outline: 4px solid var(--ink); outline-offset: 3px; }
+.dots input:focus-visible + i { box-shadow: 0 0 0 3px var(--wall), 0 0 0 11px var(--ink); }
+.dots input:checked ~ b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.dots b { font-weight: 500; font-size: 1.0625rem; }
+.named { gap: 20px; }
+.named i { width: clamp(56px, 5.4vw, 76px); height: clamp(56px, 5.4vw, 76px); }
+
+.motion { font: inherit; font-size: 1rem; color: inherit; background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline 2px; text-underline-offset: 0.25em; }
+.motion:hover { text-decoration-thickness: 3px; }
+
+.labels span {
+  position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; opacity: 0;
+  font-size: 1rem; line-height: 1.2; width: 6.5rem; will-change: transform;
+}
+.labels span::before { content: ''; display: block; width: 2px; height: var(--lead, 28px); margin-bottom: 6px; background: currentColor; }
+
+.labels [data-part='cushion'] { text-align: right; }
+.labels [data-part='cushion']::before { margin-left: auto; }
+
+footer { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; padding: 32px var(--pad) var(--pad); }
+footer a { padding: 10px 0; font-weight: 600; }
+.no3d { position: absolute; left: var(--pad); top: 22vh; max-width: 24rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-aspect-ratio: 17/20) {
+  h1 { font-size: min(18.5vw, 15vh); }
+  h2 { font-size: min(11.5vw, 8vh); }
+  .hero .stage { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 20px; }
+  .try { width: auto; text-align: left; justify-items: start; gap: 14px; }
+  .try p { max-width: 20rem; }
+  .dots { margin-left: -6px; }
+  .stage { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  #sound .stage, #comfort .stage { justify-content: flex-start; align-items: flex-end; }
+  .copy, #comfort .copy, #battery .copy, #colour .copy { width: 100%; max-width: 34rem; gap: 16px; }
+  #battery .stage { grid-template-columns: 1fr; gap: 16px; }
+  .named { gap: 8px; justify-content: space-between; max-width: 24rem; }
+  .labels span { font-size: 0.875rem; width: 5.75rem; }
+  /* The cord hangs behind the links here, so they sit on a patch of wall. */
+  nav { background: var(--wall); padding-left: 12px; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 17/20), (max-width: 1000px) and (min-aspect-ratio: 17/20) {
+  body { font-size: 0.9375rem; line-height: 1.4; }
+  .try { width: 12rem; gap: 12px; }
+  .dots { gap: 0; }
+  .hero .dots i { width: 36px; height: 36px; }
+  .copy { gap: 14px; }
+  .labels span { font-size: 0.8125rem; }
+}
+html.calm { scroll-behavior: auto; }
+.calm body, .calm .dots i { transition: none; }
