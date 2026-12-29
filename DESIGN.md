@@ -22,38 +22,38 @@ typography:
   display:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
     fontSize: "min(10.3vw, 19vh)"
-    fontWeight: 600
-    lineHeight: 0.9
-    letterSpacing: "-0.03em"
+    fontWeight: 500
+    lineHeight: 0.92
+    letterSpacing: "-0.04em"
   headline:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
     fontSize: "min(6.6vw, 13vh, 6rem)"
-    fontWeight: 600
-    lineHeight: 0.9
-    letterSpacing: "-0.03em"
+    fontWeight: 500
+    lineHeight: 0.92
+    letterSpacing: "-0.04em"
   logo:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
-    fontSize: "clamp(1.6rem, 2.8vw, 2.5rem)"
+    fontSize: "clamp(1.5rem, 2.2vw, 2rem)"
     fontWeight: 600
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.04em"
   title:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
-    fontSize: "1.35em"
+    fontSize: "1.4em"
     fontWeight: 600
     lineHeight: 1.25
   body:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
-    fontSize: "clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem)"
-    fontWeight: 500
-    lineHeight: 1.5
+    fontSize: "clamp(1.0625rem, 0.97rem + 0.32vw, 1.25rem)"
+    fontWeight: 450
+    lineHeight: 1.55
   nav:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
-    fontSize: "clamp(0.9375rem, 1.25vw, 1.125rem)"
+    fontSize: "clamp(0.9375rem, 1.1vw, 1.0625rem)"
     fontWeight: 500
   label:
     fontFamily: "'Familjen Grotesk Variable', sans-serif"
     fontSize: "1rem"
-    fontWeight: 500
+    fontWeight: 450
     lineHeight: 1.2
 rounded:
   focus: "4px"
@@ -63,7 +63,7 @@ spacing:
   dot-gap: "8px"
   named-dot-gap: "20px"
   hero-stack: "24px"
-  copy-stack: "28px"
+  copy-stack: "32px"
 components:
   paint-dot:
     backgroundColor: "{colors.shell-cobalt}"
@@ -94,7 +94,7 @@ components:
 
 The page is one painted wall in one room, and scrolling is the afternoon passing. A pair of headphones hangs from a cord in a patch of window light. The patch moves as you scroll, the room goes dark for one section, and choosing a colour repaints the wall. The world refuses the black studio void with a glowing product.
 
-Everything flat is paint: solid wall, solid light, solid shadow. Everything round and shaded is the product. That contrast makes the headphones the only object in the room, so type sits straight on the wall with no panels around it.
+The wall is painted plaster with light on it: brightest around the window patch, deeper in colour further away, with a faint raking relief and a soft shade behind the headphones. Everything round and glossy is the product. That contrast makes the headphones the only object in the room, so type sits straight on the wall with no panels around it.
 
 Motion shows the room or the product. It follows the visitor's system setting until they use the motion button, and the still version is a complete page.
 
@@ -136,16 +136,16 @@ Shell and wall colours work as pairs. Cobalt is the default. The cloth colour co
 **Display Font:** Familjen Grotesk Variable (with sans-serif)
 **Body Font:** Familjen Grotesk Variable (with sans-serif)
 
-**Character:** One friendly, slightly quirky grotesk does every job. Size separates the roles, with only two weights in use: 600 for headings and 500 for everything else.
+**Character:** One friendly, slightly quirky grotesk does every job. Size separates the roles, with quiet steps in weight: 450 for reading, 500 for headings and header links, 600 for the logo, figures and footer link. At night body text goes up to 500, because pale text on dark looks thinner.
 
 ### Hierarchy
-- **Display** (600, min(10.3vw, 19vh), 0.9, -0.03em): the hero headline, about 148px on a 1440 by 900 window. Tall screens use min(18.5vw, 15vh).
-- **Headline** (600, min(6.6vw, 13vh, 6rem), 0.9, -0.03em): section headings, balanced over two or three short lines. Tall screens use min(11.5vw, 8vh).
-- **Logo** (600, clamp(1.6rem, 2.8vw, 2.5rem), -0.03em): the word Aura, set as plain text.
-- **Title** (600, 1.35em of body, 1.25): the figure in a feature fact.
-- **Body** (500, clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem), 1.5): paragraphs, in columns 25rem to 38rem wide at most. Small landscape windows use 0.9375rem at 1.4.
-- **Nav** (500, clamp(0.9375rem, 1.25vw, 1.125rem)): header links. Dot names sit close by at 1.0625rem.
-- **Label** (500, 1rem, 1.2): part labels on the model, 0.875rem on tall screens and 0.8125rem in small landscape windows. The motion button is also 1rem.
+- **Display** (500, min(10.3vw, 19vh), 0.92, -0.04em): the hero headline, about 148px on a 1440 by 900 window. Tall screens use min(18.5vw, 15vh).
+- **Headline** (500, min(6.6vw, 13vh, 6rem), 0.92, -0.04em): section headings, balanced over two or three short lines. Tall screens use min(11.5vw, 8vh).
+- **Logo** (600, clamp(1.5rem, 2.2vw, 2rem), -0.04em): the word Aura, set as plain text.
+- **Title** (600, 1.4em of body, 1.25, -0.02em): the figure in a feature fact.
+- **Body** (450, clamp(1.0625rem, 0.97rem + 0.32vw, 1.25rem), 1.55): paragraphs, in columns 25rem to 38rem wide at most. Small landscape windows use 0.9375rem at 1.4.
+- **Nav** (500, clamp(0.9375rem, 1.1vw, 1.0625rem)): header links. Dot names sit close by at 1.0625rem.
+- **Label** (450, 1rem, 1.2): part labels on the model, 0.875rem on tall screens and 0.8125rem in small landscape windows. The motion button is also 1rem.
 
 ### Named Rules
 **The Height Counts Rule.** Headings are limited by window height as well as width, so text and headphones share one screen.
@@ -216,7 +216,7 @@ The canvas holds the wall, the window light and the headphones.
 ### Motion Behaviour
 - Motion follows the system's reduced-motion setting. The motion button overrides it for this page, and the browser remembers that choice for later visits.
 - With motion off, nothing spins, sways or follows the pointer. Scrolling shows one still pose per section, colours change at once, and section text stays fully visible.
-- On machines without a graphics card, animation is capped at about 20 frames a second and drawn at 0.6 resolution. A still picture is drawn at 1.5. The model also uses simpler materials.
+- On machines without a graphics card, animation is capped at 20 frames a second and drawn at full size, or at 0.6 while the page scrolls. A still picture is drawn at 1.5. The model also uses simpler materials.
 - On other machines, resolution steps down, to no less than 0.75, when frames stay slow.
 
 ## Do's and Don'ts
@@ -232,7 +232,8 @@ The canvas holds the wall, the window light and the headphones.
 ### Don't:
 - **Don't** put the headphones in a black studio void or give them a glow. Night is indigo (#1b2145) with a moonlit window.
 - **Don't** put text in cards or panels, or add drop shadows to interface elements.
-- **Don't** soften the window light into a gradient or blur. Its edges are hard.
+- **Don't** blur the edges of the window light. Light may fall off across the wall, but the patch keeps hard edges.
+- **Don't** turn the plaster up until it reads as crumpled paper, or let the wall go grey away from the light.
 - **Don't** use Window Butter (#fff0b8) as an interface colour.
 - **Don't** add a second typeface.
 - **Don't** force motion on or raise the frame cap on machines without a graphics card.

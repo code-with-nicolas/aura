@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { createHeadphones } from './headphones.js'
+import { plaster } from './plaster.js'
 
 const COLOURS = [
   { name: 'Cobalt', shell: '#3049d8', cloth: '#1d2660', wall: '#a9b8e8' },
@@ -110,6 +111,7 @@ function createRoom() {
   pmrem.dispose()
 
   const WALL_Z = -2.2
+  const wallScale = (14 - WALL_Z) / 14 // how much more the camera sees at the wall than at the model
   const FRAME = 7 // distance from the wall to the window frame
   const RAY = new THREE.Vector2() // sideways and upward travel per unit towards the sun
 
@@ -123,30 +125,44 @@ function createRoom() {
   const bounce = new THREE.HemisphereLight('#ffffff', '#ffffff', 0.9)
   scene.add(sun, sun.target, bounce)
 
-  /* The wall: a sunlit coat underneath, a shaded coat on top wherever the sun is blocked. */
-  const plane = new THREE.PlaneGeometry(60, 40)
-  const lit = new THREE.MeshBasicMaterial({ color: SUNLIT, toneMapped: false })
-  const shade = new THREE.ShadowMaterial({ color: COLOURS[0].wall, opacity: 1, toneMapped: false })
-  const coat = { uNext: { value: new THREE.Color(COLOURS[0].wall) }, uRoll: { value: 0 }, uSize: { value: new THREE.Vector2(1, 1) } }
+  /* The wall: sunlit paint, or the shaded coat wherever the sun is blocked. Light from the
+     window patch spreads over the plaster, and the model darkens the wall close behind it. */
+  const shade = new THREE.ShadowMaterial({ color: COLOURS[0].wall, transparent: false, toneMapped: false })
+  const coat = {
+    uLit: { value: new THREE.Color(SUNLIT) }, uNext: { value: new THREE.Color(COLOURS[0].wall) }, uRoll: { value: 0 },
+    uSize: { value: new THREE.Vector2(1, 1) }, uHalf: { value: new THREE.Vector2(1, 1) }, // the wall in pixels and in scene units
+    uPlaster: { value: plaster() }, uPatch: { value: new THREE.Vector2() }, uPhones: { value: new THREE.Vector3(0, 0, 1) },
+  }
   shade.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, coat)
     // The new coat goes on in five roller strokes, top to bottom, alternating direction.
-    s.fragmentShader = 'uniform vec3 uNext; uniform float uRoll; uniform vec2 uSize;\n' + s.fragmentShader.replace(
-      'gl_FragColor = vec4( color,',
+    s.fragmentShader = 'uniform vec3 uLit, uNext, uPhones; uniform float uRoll; uniform vec2 uSize, uHalf, uPatch; uniform sampler2D uPlaster;\n' + s.fragmentShader.replace(
+      'gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );',
       `vec2 st = gl_FragCoord.xy / uSize;
       float lane = floor( ( 1.0 - st.y ) * 5.0 );
       float along = mod( lane, 2.0 ) < 0.5 ? st.x : 1.0 - st.x;
       float reach = clamp( uRoll * 1.8 - lane * 0.2, 0.0, 1.0 ) * 1.02;
       vec3 paint = mix( color, uNext, step( along + 0.0001, reach ) );
-      gl_FragColor = vec4( paint,`,
+      vec2 at = ( st * 2.0 - 1.0 ) * uHalf;
+      float relief = texture2D( uPlaster, at * 0.22 ).r * 2.0 - 1.0;
+      vec2 fromPatch = at - uPatch;
+      float spill = 1.0 / ( 1.0 + dot( fromPatch, fromPatch ) * 0.045 );
+      spill *= spill;
+      vec2 fromPhones = ( at - uPhones.xy ) / uPhones.z;
+      float behind = 1.0 / ( 1.0 + dot( fromPhones, fromPhones ) * 0.35 );
+      behind *= behind;
+      // Far from the window the paint gets deeper in colour, not greyer.
+      vec3 hue = paint / max( paint.r, max( paint.g, paint.b ) );
+      paint *= mix( vec3( 1.0 ), hue, 0.75 * ( 1.0 - spill ) + 0.25 * behind ) * mix( 0.8, 1.1, spill ) * ( 1.0 - 0.26 * behind );
+      paint = ( paint + uLit * 0.09 * spill ) * ( 1.0 + relief * 0.09 );
+      vec3 sunlit = uLit * mix( 0.88, 1.03, spill ) * ( 1.0 + relief * 0.11 );
+      gl_FragColor = vec4( mix( paint, sunlit, getShadowMask() ), 1.0 );`,
     )
   }
-  const wallLit = new THREE.Mesh(plane, lit)
-  const wallShade = new THREE.Mesh(plane, shade)
-  wallLit.position.z = WALL_Z - 0.01
-  wallShade.position.z = WALL_Z
-  wallShade.receiveShadow = true
-  scene.add(wallLit, wallShade)
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), shade)
+  wall.position.z = WALL_Z
+  wall.receiveShadow = true
+  scene.add(wall)
 
   /* The window frame is never drawn. It only blocks the sun. */
   const frameShape = new THREE.Shape([[-60, -60], [60, -60], [60, 60], [-60, 60]].map((p) => new THREE.Vector2(...p)))
@@ -187,7 +203,7 @@ function createRoom() {
     height = canvas.clientHeight
     // On the processor a full-size frame is slow, so the picture is smaller only while the page scrolls.
     renderer.setPixelRatio(software ? (calm ? 1.5 : scrolling ? 0.6 : 1) : ratio)
-    const detail = software || coarse ? 2048 : 4096
+    const detail = coarse || (software && !calm) ? 2048 : 4096 // a still picture can afford clean edges
     if (sun.shadow.mapSize.x !== detail) {
       sun.shadow.mapSize.setScalar(detail)
       sun.shadow.map?.dispose()
@@ -199,6 +215,7 @@ function createRoom() {
     camera.updateProjectionMatrix()
     halfH = Math.tan(THREE.MathUtils.degToRad(13)) * 14
     halfW = halfH * camera.aspect
+    coat.uHalf.value.set(halfW, halfH).multiplyScalar(wallScale)
     poses = camera.aspect < 0.85 ? TALL : WIDE
     // Short phones give more of the screen to text, so the model shrinks and moves up.
     fit = poses === TALL ? THREE.MathUtils.clamp((height - 200) / 640, 0.55, 1) : 1
@@ -281,7 +298,9 @@ function createRoom() {
     cord.position.copy(body.localToWorld(v.set(0, 1.46, 0)))
 
     // Skew the frame like light through a side window, then slide it up the sun's rays.
-    const wallScale = (14 - WALL_Z) / 14
+    coat.uPatch.value.set(pose.px * halfW, pose.py * halfH).multiplyScalar(wallScale)
+    // Its soft shade falls away from the sun, a little below and beside the model.
+    coat.uPhones.value.set(body.position.x * wallScale + 0.45, body.position.y * wallScale - 0.5, pose.s * 1.5)
     frame.matrix.set(
       pose.pw, 0, 0, pose.px * halfW * wallScale + RAY.x * FRAME,
       pose.pk * pose.pw, pose.ph, 0, pose.py * halfH * wallScale + RAY.y * FRAME,
@@ -298,7 +317,7 @@ function createRoom() {
     coat.uRoll.value = roll === 1 ? 0 : 1 - (1 - roll) ** 2
     shade.color.copy(dayWall).lerp(nightWall, dark)
     coat.uNext.value.set(COLOURS[picked].wall).lerp(nightWall, dark)
-    lit.color.copy(dayLit).lerp(nightLit, dark)
+    coat.uLit.value.copy(dayLit).lerp(nightLit, dark)
     sun.color.set('#ffe6b0').lerp(v2.set('#9db4ff'), dark)
     sun.intensity = 3 - dark * 1.4
     bounce.color.copy(shade.color)

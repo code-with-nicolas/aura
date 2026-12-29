@@ -9,7 +9,7 @@
 html { background: var(--wall); scroll-behavior: smooth; scrollbar-color: var(--ink) var(--wall); -webkit-text-size-adjust: 100%; }
 body {
   color: var(--ink);
-  font: 500 clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem) / 1.5 'Familjen Grotesk Variable', sans-serif;
+  font: 450 clamp(1.0625rem, 0.97rem + 0.32vw, 1.25rem) / 1.55 'Familjen Grotesk Variable', sans-serif;
   touch-action: pan-y pinch-zoom;
   transition: color 0.5s;
 }
@@ -25,9 +25,9 @@ header {
   display: flex; justify-content: space-between; align-items: center;
   padding: clamp(16px, 2.6vw, 40px) var(--pad);
 }
-.logo { font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
+.logo { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; letter-spacing: -0.04em; text-decoration: none; }
 nav { display: flex; gap: clamp(12px, 2.5vw, 36px); }
-nav a { padding: 12px 0; font-size: clamp(0.9375rem, 1.25vw, 1.125rem); text-decoration: none; }
+nav a { padding: 12px 0; font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); font-weight: 500; text-decoration: none; }
 nav a:hover, footer a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* Each stage pins for half a screen so the model can settle beside its text. */
@@ -35,15 +35,17 @@ section { height: 150vh; height: 150svh; }
 #colour { height: 100vh; height: 100svh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--pad); }
 p { text-wrap: pretty; }
-h1, h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 0.9; text-wrap: balance; }
+h1, h2 { font-weight: 500; letter-spacing: -0.04em; line-height: 0.92; text-wrap: balance; text-box: trim-both cap alphabetic; }
 h1 { font-size: min(10.3vw, 19vh); }
 h2 { font-size: min(6.6vw, 13vh, 6rem); }
 
 .hero .stage { display: flex; justify-content: space-between; align-items: flex-end; }
 .try { width: 17.5rem; text-align: right; display: grid; gap: 24px; justify-items: end; line-height: 1.35; }
 .try p { text-wrap: balance; }
-.copy { display: grid; gap: 28px; width: min(34vw, 30rem); }
-.fact strong { display: block; font-weight: 600; font-size: 1.35em; line-height: 1.25; }
+.copy { display: grid; gap: 32px; width: min(34vw, 30rem); }
+.fact strong { display: block; font-weight: 600; font-size: 1.4em; line-height: 1.25; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 0.9375rem; }
+html.night body { font-weight: 500; letter-spacing: 0.005em; }
 #sound .stage { display: flex; justify-content: flex-end; align-items: center; }
 #comfort .stage { display: flex; align-items: center; }
 #comfort .copy { width: min(38vw, 34rem); }
@@ -96,8 +98,9 @@ footer a { padding: 10px 0; font-weight: 600; }
   #battery .stage { grid-template-columns: 1fr; gap: 16px; }
   .named { gap: 8px; justify-content: space-between; max-width: 24rem; }
   .labels span { font-size: 0.875rem; width: 5.75rem; }
-  /* The cord hangs behind the links here, so they sit on a patch of wall. */
-  nav { background: var(--wall); padding-left: 12px; }
+  /* The cord hangs behind the links here, so a soft-edged patch of wall covers it. */
+  nav { position: relative; padding-left: 12px; }
+  nav::before { content: ''; position: absolute; inset: 4px -4px 4px 2px; z-index: -1; background: var(--wall); filter: blur(7px); }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 17/20), (max-width: 1000px) and (min-aspect-ratio: 17/20) {
   body { font-size: 0.9375rem; line-height: 1.4; }
